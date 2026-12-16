@@ -19,6 +19,17 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v5
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 20
+
+      - name: Validate HTML
+        run: npx --yes html-validate@9.7.2 index.html
+
+      - name: Validate CSS
+        run: npx --yes csstree-validator@4.0.1 style.css
+
       - name: Setup Pages
         uses: actions/configure-pages@v6
 
